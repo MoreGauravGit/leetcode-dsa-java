@@ -1,18 +1,16 @@
 class Solution {
+
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-
-        List<Integer> an = new ArrayList<>();
-
+        boolean[] on = new boolean[101];
+        List<Integer> ans = new ArrayList<>();
         for (int bulb : bulbs) {
-            if (an.contains(bulb)) {
-                an.remove(Integer.valueOf(bulb));
-            } else {
-                an.add(bulb);
+            on[bulb] = !on[bulb];
+        }
+        for (int i = 1; i <= 100; ++i) {
+            if (on[i]) {
+                ans.add(i);
             }
         }
-
-        Collections.sort(an);
-
-        return an;
+        return ans;
     }
 }
